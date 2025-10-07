@@ -1,0 +1,35 @@
+📋 Quick Summary
+Step	Command / Action
+1	conda create -n llama4bit python=3.10
+2	Install PyTorch, Transformers, BitsAndBytes, vLLM
+3	git clone meta-llama/Llama-3.1-8B-Instruct
+4	Run quantization script
+5	Test with vllm serve
+6	Push to HF repo (huggingface-cli repo create …)
+7	Serve or load from HF
+
+
+
+######################################################################3
+# Create project folder
+mkdir ~/llama4bit && cd ~/llama4bit
+
+# Create venv
+python3 -m venv venv
+source venv/bin/activate
+
+
+# Upgrade pip and wheel
+pip install --upgrade pip setuptools wheel
+
+# Install PyTorch (CUDA 12.1 build works fine with CUDA 12.2)
+pip install torch==2.4.0+cu121 torchvision==0.19.0+cu121 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+
+# Core libraries
+pip install transformers==4.44.2 bitsandbytes==0.43.3 accelerate huggingface_hub
+
+# Optional: for serving with vLLM
+pip install vllm==0.6.2.post1
+
+
+vllm serve Dhana8907/Llama-3.1-8B-Instruct-4bit --max-model-len 4096
